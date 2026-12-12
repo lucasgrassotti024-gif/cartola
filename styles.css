@@ -1,0 +1,832 @@
+/* ==================== Variables ==================== */
+:root {
+    /* Color Palette - Memória Viva + Flor do Morro */
+    --color-primary-dark: #2D5A2D;    /* Verde Mangueira */
+    --color-primary: #3D7A3D;         /* Verde médio */
+    --color-primary-light: #5A9D5A;   /* Verde claro */
+    --color-accent: #E8A4B8;          /* Rosa Mangueira */
+    --color-accent-dark: #D47FA0;     /* Rosa escuro (hover) */
+    --color-cream: #F5F1E8;           /* Fundo principal */
+    --color-white: #FFFFFF;           /* Branco puro */
+    --color-dark: #2A2420;            /* Texto principal */
+    --color-gray-light: #E8E6E0;      /* Divisórias */
+    --color-gray-medium: #A9A39F;     /* Texto secundário */
+
+    /* Typography */
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Inter', sans-serif;
+
+    /* Spacing (8px grid) */
+    --space-xs: 0.5rem;   /* 4px */
+    --space-sm: 0.75rem;  /* 6px */
+    --space-1: 1rem;      /* 8px */
+    --space-2: 1.5rem;    /* 12px */
+    --space-3: 2rem;      /* 16px */
+    --space-4: 2.5rem;    /* 20px */
+    --space-5: 3rem;      /* 24px */
+    --space-6: 4rem;      /* 32px */
+    --space-8: 6rem;      /* 48px */
+
+    /* Animation Durations */
+    --duration-fast: 0.2s;
+    --duration-normal: 0.3s;
+    --duration-slow: 0.6s;
+    --duration-reveal: 0.8s;
+
+    /* Easing */
+    --ease-out: ease-out;
+    --ease-inout: ease-in-out;
+    --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==================== Reset & Base ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-dark);
+    line-height: 1.6;
+}
+
+/* ==================== Header ==================== */
+.header {
+    position: relative;
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-accent) 100%);
+    color: var(--color-white);
+    padding: 6rem var(--space-3);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 3px solid var(--color-accent);
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header-title {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.header-subtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.header-description {
+    font-size: 1rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.header-cta {
+    position: absolute;
+    bottom: var(--space-3);
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+}
+
+.header-scroll-hint {
+    color: var(--color-white);
+    font-size: 1.2rem;
+    opacity: 0.7;
+    margin: 0;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-cta {
+        animation: none;
+    }
+}
+
+/* ==================== Main Container ==================== */
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: var(--space-5);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-3);
+    min-height: calc(100vh - 200px);
+}
+
+.section {
+    padding: var(--space-5) var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .section {
+        padding: var(--space-6) var(--space-5);
+    }
+}
+
+/* ==================== Timeline Sidebar ==================== */
+.timeline-sidebar {
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+}
+
+.timeline-track {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-left: 20px;
+    border-left: 2px solid var(--color-primary-dark);
+    position: relative;
+}
+
+.timeline-event {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: var(--space-sm) 0;
+    transition: color var(--duration-fast) var(--ease-out);
+    color: var(--color-primary-dark);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    position: relative;
+    left: -38px;
+}
+
+.timeline-event:hover {
+    color: var(--color-accent-dark);
+}
+
+.timeline-event.active {
+    color: var(--color-accent-dark);
+}
+
+.timeline-event:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.timeline-dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-primary-dark);
+    border-radius: 50%;
+    border: 2px solid var(--color-cream);
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.timeline-event:hover .timeline-dot,
+.timeline-event.active .timeline-dot {
+    background-color: var(--color-accent);
+    transform: scale(1.3);
+    box-shadow: 0 0 8px rgba(232, 164, 184, 0.3);
+}
+
+.timeline-label {
+    font-size: 0.85rem;
+}
+
+/* ==================== Timeline Layout ==================== */
+.timeline-layout {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: var(--space-5);
+}
+
+@media (max-width: 768px) {
+    .timeline-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-sidebar {
+        order: 2;
+        position: relative;
+        top: auto;
+        margin-top: var(--space-5);
+    }
+
+    .timeline-track {
+        flex-direction: row;
+        gap: 0.5rem;
+        border-left: none;
+        border-bottom: 2px solid var(--color-primary-dark);
+        padding-left: 0;
+        padding-bottom: 1rem;
+        overflow-x: auto;
+    }
+
+    .timeline-event {
+        left: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+    }
+}
+
+.timeline-content-area {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.timeline-card {
+    background: var(--color-white);
+    padding: var(--space-3);
+    border-left: 4px solid var(--color-primary-dark);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all var(--duration-normal) var(--ease-out);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.timeline-card.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .timeline-card {
+        animation: fadeInUp var(--duration-slow) var(--ease-smooth);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.timeline-card:hover {
+    box-shadow: 0 4px 16px rgba(45, 90, 45, 0.1);
+    border-left-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.timeline-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.timeline-card-year {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-primary-dark);
+    opacity: 0.6;
+    margin-bottom: var(--space-2);
+    font-weight: 500;
+}
+
+.timeline-card-text {
+    line-height: 1.8;
+    color: var(--color-dark);
+    margin-bottom: 0;
+}
+
+/* ==================== Content Area ==================== */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* ==================== Typography in Sections ==================== */
+.section h2 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+    color: var(--color-primary-dark);
+}
+
+.section h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.section h4 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.section p {
+    line-height: 1.8;
+    color: var(--color-dark);
+    margin-bottom: var(--space-2);
+}
+
+.section strong {
+    color: var(--color-accent-dark);
+    font-weight: 600;
+}
+
+/* ==================== Event Header ==================== */
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-2);
+}
+
+.event-year {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-primary-dark);
+    opacity: 0.6;
+}
+
+/* ==================== Intro Section ==================== */
+.intro-section {
+    background: linear-gradient(135deg, rgba(45, 90, 45, 0.05) 0%, rgba(232, 164, 184, 0.03) 100%);
+}
+
+/* ==================== Featured Composition ==================== */
+.featured-composition {
+    background: linear-gradient(135deg, rgba(45, 90, 45, 0.08) 0%, rgba(232, 164, 184, 0.05) 100%);
+    border-left: 4px double var(--color-accent);
+}
+
+.composition-card {
+    background: var(--color-white);
+    padding: var(--space-2);
+    border-radius: 2px;
+    border: 1px solid var(--color-primary-dark);
+    margin-top: var(--space-2);
+    transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.composition-card:hover {
+    box-shadow: 0 4px 12px rgba(45, 90, 45, 0.1);
+}
+
+.composition-meta {
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    font-style: italic;
+    margin-bottom: var(--space-2);
+}
+
+.composition-description {
+    margin-bottom: var(--space-2);
+}
+
+.composition-interpreters {
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-primary-dark);
+    opacity: 0.75;
+}
+
+/* ==================== Closing Section ==================== */
+.closing-section {
+    background: var(--color-primary-dark);
+    color: var(--color-white);
+    text-align: center;
+    font-style: italic;
+    font-size: 1.1rem;
+    padding: var(--space-6) var(--space-3);
+}
+
+.closing-section p {
+    color: var(--color-white);
+    margin-bottom: 0;
+}
+
+/* ==================== Animations ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .timeline-event {
+        animation: slideInLeft var(--duration-normal) var(--ease-out);
+    }
+
+    .section.animated {
+        animation: fadeInUp var(--duration-slow) var(--ease-smooth);
+    }
+
+    .composition-card {
+        animation: scaleUp var(--duration-normal) var(--ease-smooth);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== Timeline Info Card ==================== */
+.timeline-info {
+    position: fixed;
+    bottom: -300px;
+    right: var(--space-3);
+    background: var(--color-primary-dark);
+    color: var(--color-white);
+    padding: var(--space-2);
+    border-radius: 2px;
+    max-width: 300px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: bottom var(--duration-normal) var(--ease-out);
+    z-index: 100;
+    font-size: 0.9rem;
+}
+
+.timeline-info.active {
+    bottom: var(--space-3);
+}
+
+/* ==================== SEÇÃO 3: COMPOSIÇÕES ==================== */
+.section-compositions {
+    background: linear-gradient(135deg, rgba(45, 90, 45, 0.05) 0%, rgba(232, 164, 184, 0.03) 100%);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-5);
+}
+
+.section-header h2 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-2);
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: var(--color-gray-medium);
+    font-style: italic;
+}
+
+.compositions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+@media (min-width: 768px) {
+    .compositions-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-5);
+    }
+}
+
+.composition-card {
+    background: var(--color-white);
+    padding: var(--space-3);
+    border-left: 4px solid var(--color-primary-dark);
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.composition-card:hover {
+    box-shadow: 0 4px 16px rgba(45, 90, 45, 0.1);
+    border-left-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.composition-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.composition-meta {
+    font-size: 0.9rem;
+    color: var(--color-gray-medium);
+    font-style: italic;
+    margin-bottom: var(--space-2);
+}
+
+.composition-description {
+    line-height: 1.8;
+    color: var(--color-dark);
+    margin-bottom: var(--space-2);
+}
+
+.composition-interpreters {
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-2);
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--color-gray-light);
+    border-bottom: 1px solid var(--color-gray-light);
+}
+
+.composition-links {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+}
+
+.link-streaming {
+    color: var(--color-accent-dark);
+    text-decoration: underline;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.link-streaming:hover {
+    color: var(--color-primary-dark);
+}
+
+.link-streaming:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ==================== SEÇÃO 4: BIOGRAFIA ==================== */
+.section-biography {
+    background: var(--color-white);
+}
+
+.biography-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.biography-chapter {
+    padding: var(--space-3);
+    border-left: 4px solid var(--color-accent);
+    background: linear-gradient(135deg, rgba(232, 164, 184, 0.03) 0%, transparent 100%);
+}
+
+.chapter-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--space-2);
+}
+
+.biography-chapter p {
+    line-height: 1.8;
+    color: var(--color-dark);
+}
+
+/* ==================== SEÇÃO 5: GALERIA ==================== */
+.section-gallery {
+    background: linear-gradient(135deg, rgba(45, 90, 45, 0.05) 0%, rgba(232, 164, 184, 0.03) 100%);
+}
+
+.gallery-placeholder {
+    text-align: center;
+    padding: var(--space-6);
+    background: var(--color-white);
+    border: 2px dashed var(--color-primary-dark);
+    border-radius: 4px;
+    color: var(--color-gray-medium);
+    font-style: italic;
+}
+
+/* ==================== SEÇÃO 6: REFERÊNCIAS ==================== */
+.section-references {
+    background: var(--color-white);
+}
+
+.references-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.reference-category {
+    padding: var(--space-3);
+    border-left: 4px solid var(--color-primary-dark);
+    background: linear-gradient(135deg, rgba(45, 90, 45, 0.03) 0%, transparent 100%);
+}
+
+.reference-category-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-2);
+}
+
+.reference-items {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.reference-items li a {
+    color: var(--color-accent-dark);
+    text-decoration: underline;
+    font-size: 0.95rem;
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.reference-items li a:hover {
+    color: var(--color-primary-dark);
+}
+
+.reference-items li a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ==================== SEÇÃO 7: FOOTER ==================== */
+.footer {
+    background: var(--color-primary-dark);
+    color: var(--color-white);
+    padding: var(--space-5) var(--space-3);
+    text-align: center;
+    border-top: 2px solid var(--color-accent);
+    margin-top: var(--space-8);
+}
+
+.footer-content {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.footer-credit {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.footer-updated {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.footer-back-to-top {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--duration-fast) var(--ease-out);
+    display: inline-block;
+    margin-top: var(--space-2);
+}
+
+.footer-back-to-top:hover {
+    color: var(--color-white);
+}
+
+.footer-back-to-top:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* ==================== SR Only (Screen Readers) ==================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .timeline-sidebar {
+        position: relative;
+        top: auto;
+    }
+
+    .timeline-track {
+        flex-direction: row;
+        gap: 0.5rem;
+        border-left: none;
+        border-bottom: 2px solid var(--color-sepia);
+        padding-left: 0;
+        padding-bottom: 1rem;
+        overflow-x: auto;
+    }
+
+    .timeline-event {
+        left: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .timeline-label {
+        font-size: 0.75rem;
+    }
+
+    .header-title {
+        font-size: 2.5rem;
+    }
+
+    .header-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .section {
+        padding: 1.5rem;
+    }
+
+    .section h2 {
+        font-size: 1.5rem;
+    }
+
+    .section h3 {
+        font-size: 1.2rem;
+    }
+}

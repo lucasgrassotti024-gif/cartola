@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartola — Memória Viva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ==================== SEÇÃO 1: HEADER + HERO ==================== -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">Cartola</h1>
+            <p class="header-subtitle">Angenor de Oliveira (1908–1980)</p>
+            <p class="header-description">Memória de um dos maiores sambistas brasileiros</p>
+        </div>
+        <div class="header-cta">
+            <p class="header-scroll-hint">↓ Explore a história</p>
+        </div>
+    </header>
+
+    <!-- Timeline Info Card (appears on hover) -->
+    <div class="timeline-info" id="timelineInfo"></div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-container">
+
+        <!-- ==================== SEÇÃO 2: TIMELINE INTERATIVA ==================== -->
+        <section id="timeline-section" class="section section-timeline">
+            <div class="timeline-layout">
+                <!-- Timeline Sidebar -->
+                <aside class="timeline-sidebar">
+                    <h2 class="sr-only">Timeline de Cartola</h2>
+                    <div class="timeline-track">
+                        <button class="timeline-event" data-year="1908" aria-label="1908 - Nascimento">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1908</span>
+                        </button>
+                        <button class="timeline-event" data-year="1928" aria-label="1928 - Fundação da Mangueira">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1928</span>
+                        </button>
+                        <button class="timeline-event" data-year="1933" aria-label="1933 - Primeiro Sucesso">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1933</span>
+                        </button>
+                        <button class="timeline-event" data-year="1946" aria-label="1946 - Desaparecimento">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1946</span>
+                        </button>
+                        <button class="timeline-event" data-year="1957" aria-label="1957 - Redescoberta">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1957</span>
+                        </button>
+                        <button class="timeline-event" data-year="1964" aria-label="1964 - Zicartola e Casamento">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1964</span>
+                        </button>
+                        <button class="timeline-event" data-year="1974" aria-label="1974 - Primeiro Álbum Solo">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1974</span>
+                        </button>
+                        <button class="timeline-event" data-year="1980" aria-label="1980 - Legado">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-label">1980</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Timeline Content -->
+                <article class="timeline-content-area">
+                    <article class="timeline-card" data-year="1908">
+                        <h3 class="timeline-card-title">Nascimento</h3>
+                        <p class="timeline-card-year">1908</p>
+                        <p class="timeline-card-text">Angenor de Oliveira nasce em <strong>11 de outubro de 1908</strong>, em Catete, Rio de Janeiro, filho de Sebastião Joaquim de Oliveira e Ada Gomes. Aos 11 anos, mudará para o Morro da Mangueira, onde entrou em contato com os círculos de samba e vida boêmia que definiria seu destino.</p>
+                    </article>
+
+                    <article class="timeline-card" data-year="1928">
+                        <h3 class="timeline-card-title">Fundação da Mangueira</h3>
+                        <p class="timeline-card-year">1928</p>
+                        <p class="timeline-card-text">Cartola participa da fundação formal da <strong>Estação Primeira de Mangueira</strong> junto com Carlos Cachaça, Zé Espinguela e outros. Ele escolhe o nome da escola e suas cores — <strong>verde e rosa</strong> — que se tornaria uma das mais tradicionais do Rio de Janeiro.</p>
+                    </article>
+
+                    <article class="timeline-card" data-year="1933">
+                        <h3 class="timeline-card-title">Primeiro Sucesso</h3>
+                        <p class="timeline-card-year">1933</p>
+                        <p class="timeline-card-text"><strong>"Divina Dama"</strong> é gravada por Francisco Alves em <strong>3 de janeiro de 1933</strong>. Este é o primeiro grande sucesso comercial de Cartola como compositor. Na década de 1930, suas composições começam a ser gravadas por cantores renomados como Mário Reis, Carmen Miranda e Sílvio Caldas.</p>
+                    </article>
+
+                    <article class="timeline-card" data-year="1946">
+                        <h3 class="timeline-card-title">Desaparecimento</h3>
+                        <p class="timeline-card-year">1946</p>
+                        <p class="timeline-card-text">Após sofrer uma meningite, Cartola desaparece praticamente da cena musical. A morte de Deolinda da Conceição, mulher com quem vivia há 28 anos e que o criara uma filha como próprio, o mergulha numa profunda pobreza. Por aproximadamente <strong>sete anos</strong>, Cartola viverá no esquecimento, longe dos palcos.</p>
+                    </article>
+
+                    <article class="timeline-card" data-year="1957">
+                        <h3 class="timeline-card-title">Redescoberta</h3>
+                        <p class="timeline-card-year">1957</p>
+                        <p class="timeline-card-text">O jornalista <strong>Sérgio Porto</strong> resgata Cartola do esquecimento. Este encontro marca o início de seu segundo ato — a redescoberta de um compositor cuja obra, apesar do silêncio, continuava sendo apreciada pelos entendidos e pelos músicos da época.</p>
+                    </article>
+
+                    <article class="timeline-card" data-year="1964">
+                        <h3 class="timeline-card-title">Zicartola & Casamento</h3>
+                        <p class="timeline-card-year">1964</p>
+                        <p class="timeline-card-text">Cartola casa com <strong>Dona Zica</strong> em <strong>outubro de 1964</strong>. Ambos eram viúvos quando se uniram. Juntos, abrem o <strong>Zicartola</strong> (data de abertura: 1963 ou 1964 conforme fonte), um restaurante e espaço de samba na Rua da Carioca no centro do Rio, que se torna importante ponto de encontro para músicos. Lá compõe "O Sol Nascerá" com Élton Medeiros.</p>
+                    </article>
+
+                    <article class="timeline-card" data-year="1974">
+                        <h3 class="timeline-card-title">Primeiro Álbum Solo</h3>
+                        <p class="timeline-card-year">1974</p>
+                        <p class="timeline-card-text">Aos <strong>66 anos</strong>, Cartola lança seu primeiro álbum inteiramente dedicado a ele — <strong>Cartola</strong> (Marcus Pereira). Uma obra que captura a maturidade e a sensibilidade de um compositor que, finalmente, via sua voz ecoar em disco próprio. Seguem-se álbuns em 1976, 1977 e 1979.</p>
+                    </article>
+
+                    <article class="timeline-card" data-year="1980">
+                        <h3 class="timeline-card-title">Legado</h3>
+                        <p class="timeline-card-year">1980</p>
+                        <p class="timeline-card-text">Em <strong>30 de novembro de 1980</strong>, aos <strong>72 anos</strong>, Cartola falece vítima de câncer de tireoide. Deixa um legado de <strong>estima-se mais de 500 composições</strong> ao longo de sua vida. "As Rosas Não Falam" é a mais regravada (246 versões), ocupando a 9ª posição no ranking do ECAD. Cartola é sepultado no Cemitério do Caju, mas sua música permanece viva.</p>
+                    </article>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 3: COMPOSIÇÕES ==================== -->
+        <section id="compositions-section" class="section section-compositions">
+            <div class="section-header">
+                <h2>Composições em Destaque</h2>
+                <p class="section-subtitle">As obras mais icônicas e regravadas de Cartola</p>
+            </div>
+
+            <div class="compositions-grid">
+                <!-- Card 1 -->
+                <article class="composition-card">
+                    <h3 class="composition-title">As Rosas Não Falam</h3>
+                    <p class="composition-meta">Álbum: <em>Cartola</em> (1976) • 246 regravações</p>
+                    <p class="composition-description">[provisório] Composta aos 67 anos, nascida de um diálogo entre Cartola e Dona Zica. Uma das composições brasileiras mais regravadas de todos os tempos.</p>
+                    <div class="composition-interpreters">
+                        <strong>Intérpretes:</strong> Beth Carvalho, Nelson Gonçalves, Alcione, Ney Matogrosso
+                    </div>
+                    <div class="composition-links">
+                        <a href="https://open.spotify.com/search/cartola%20as%20rosas%20nao%20falam" class="link-streaming" target="_blank" rel="noopener noreferrer">Spotify</a>
+                        <a href="https://www.youtube.com/results?search_query=cartola+as+rosas+nao+falam" class="link-streaming" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="composition-card">
+                    <h3 class="composition-title">O Mundo é um Moinho</h3>
+                    <p class="composition-meta">Álbum: <em>Cartola</em> (1976)</p>
+                    <p class="composition-description">Uma composição que permaneceu como uma das prediletas do próprio compositor. Reflete sobre a dinâmica constante da vida através da metáfora do moinho, tornando-se relevante para audiências em diferentes gerações.</p>
+                    <div class="composition-interpreters">
+                        <strong>Intérpretes:</strong> Cartola, Beth Carvalho, Wanda Sá
+                    </div>
+                    <div class="composition-links">
+                        <a href="https://open.spotify.com/search/cartola%20o%20mundo%20e%20um%20moinho" class="link-streaming" target="_blank" rel="noopener noreferrer">Spotify</a>
+                        <a href="https://www.youtube.com/results?search_query=cartola+o+mundo+e+um+moinho" class="link-streaming" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="composition-card">
+                    <h3 class="composition-title">Alvorada no Morro</h3>
+                    <p class="composition-meta">Composição: Cartola, Carlos Cachaça • 1968</p>
+                    <p class="composition-description">Esta composição nasceu de um encontro inspirador entre dois sambistas durante o amanhecer nas encostas do Rio. A parceria entre Cartola, que trabalhou a melodia, e Hermínio Bello de Carvalho, que realizou a letra, criou uma obra que captura a beleza do despertar no morro.</p>
+                    <div class="composition-interpreters">
+                        <strong>Intérpretes:</strong> Cartola, Carlos Cachaça, Alcione
+                    </div>
+                    <div class="composition-links">
+                        <a href="https://open.spotify.com/search/cartola%20alvorada%20no%20morro" class="link-streaming" target="_blank" rel="noopener noreferrer">Spotify</a>
+                        <a href="https://www.youtube.com/results?search_query=cartola+alvorada+no+morro" class="link-streaming" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="composition-card">
+                    <h3 class="composition-title">O Sol Nascerá</h3>
+                    <p class="composition-meta">Composição: Cartola & Élton Medeiros • 1961/1962 [conflito]</p>
+                    <p class="composition-description">Uma parceria memorável entre Cartola e Élton Medeiros, composta na residência do primeiro. Na gravação original, o título foi alterado a pedido do produtor Aloysio de Oliveira. A peça tornou-se um marco nas carreiras de ambos os compositores.</p>
+                    <div class="composition-interpreters">
+                        <strong>Intérpretes:</strong> Cartola & Élton Medeiros, Nara Leão, Isaura Garcia
+                    </div>
+                    <div class="composition-links">
+                        <a href="https://open.spotify.com/search/cartola%20o%20sol%20nascera" class="link-streaming" target="_blank" rel="noopener noreferrer">Spotify</a>
+                        <a href="https://www.youtube.com/results?search_query=cartola+o+sol+nascera" class="link-streaming" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 4: BIOGRAFIA ==================== -->
+        <section id="biography-section" class="section section-biography">
+            <div class="section-header">
+                <h2>Vida e Carreira</h2>
+                <p class="section-subtitle">Uma trajetória de reinvenção, resistência e legado eterno</p>
+            </div>
+
+            <div class="biography-content">
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Origem e Infância</h3>
+                    <p>[provisório] Angenor de Oliveira nasceu em Catete e mudou-se para o Morro da Mangueira aos 11 anos. Cresceu envolvido pelos festivais populares cariocas, encontrando na música e na boêmia sua verdadeira identidade.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">O Apelido e o Trabalho</h3>
+                    <p>[provisório] Como jovem pedreiro, Cartola usava um chapéu-coco (bowler hat) para se proteger enquanto trabalhava em obras civis. Esse hábito renderá-lhe o apelido que o acompanharia para sempre.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Fundação da Mangueira</h3>
+                    <p>[provisório] Em 1928, Cartola ajuda na fundação formal da Estação Primeira de Mangueira. Ele escolhe o nome da escola e suas cores — verde e rosa — que se tornaria uma das mais tradicionais do Rio de Janeiro.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Composições da Década de 1930</h3>
+                    <p>[provisório] Na década de 1930, suas composições começam a ser gravadas por cantores renomados da época como Francisco Alves, Mário Reis, Carmen Miranda e Sílvio Caldas. Frequentemente vende suas composições direto aos intérpretes.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Período de Obscuridade</h3>
+                    <p>[provisório] Após uma meningite em 1946 e a morte de Deolinda, Cartola desaparece praticamente da cena musical. Por cerca de sete anos, vive em situação de pobreza, longe dos palcos e da música.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Retorno e Redescoberta</h3>
+                    <p>O jornalista Sérgio Porto ajuda a redescobrir Cartola em 1957. Com Dona Zica, abre o Zicartola (1963 ou 1964 conforme fonte), um restaurante e espaço de samba que se torna importante ponto de encontro para músicos.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Reconhecimento Tardio</h3>
+                    <p>[provisório] Aos 66 anos, em 1974, Cartola lança seu primeiro álbum solo. Seguem-se álbuns em 1976, 1977 e 1979. O mundo finalmente reconhece sua genialidade.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Contribuições para o Samba</h3>
+                    <p>Atribui-se a Cartola a inovação de vestir os primeiros dançarinos de samba com ternos e gravatas nos anos 1930, o que ajudava a evitar prisões pela polícia e é apontado como origem da "comissão de frente" das escolas de samba. Como fundador da Mangueira, influencia significativamente o desenvolvimento do samba carioca.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Cinema e Cultura</h3>
+                    <p>[provisório] Cartola participa de filmes incluindo "Orfeu Negro" (1959), "Ganga Zumba" (1963) e "Os Marginais" (1968). Sua figura torna-se parte da cultura brasileira.</p>
+                </article>
+
+                <article class="biography-chapter">
+                    <h3 class="chapter-title">Legado Eterno</h3>
+                    <p>[provisório] Muitos críticos e músicos o consideram um dos maiores sambistas da história da música brasileira. Estima-se que tenha composto mais de 500 músicas, legando um acervo fundamental para a história do samba brasileiro.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 5: GALERIA (FUTURO) ==================== -->
+        <section id="gallery-section" class="section section-gallery">
+            <div class="section-header">
+                <h2>Galeria e Mídia</h2>
+                <p class="section-subtitle">Fotos, vídeos e momentos históricos (em desenvolvimento)</p>
+            </div>
+
+            <div class="gallery-placeholder">
+                <p>Galeria em desenvolvimento — em breve fotos, vídeos e filmografia de Cartola</p>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 6: REFERÊNCIAS ==================== -->
+        <section id="references-section" class="section section-references">
+            <div class="section-header">
+                <h2>Referências e Fontes</h2>
+                <p class="section-subtitle">Materiais consultados para esta pesquisa</p>
+            </div>
+
+            <div class="references-list">
+                <article class="reference-category">
+                    <h3 class="reference-category-title">Biografia</h3>
+                    <ul class="reference-items">
+                        <li><a href="https://pt.wikipedia.org/wiki/Cartola_(sambista)" target="_blank" rel="noopener noreferrer">Wikipedia PT - Cartola (sambista)</a></li>
+                        <li><a href="https://www.ebiografia.com/cartola/" target="_blank" rel="noopener noreferrer">eBiografia - Cartola</a></li>
+                        <li><a href="https://dicionariompb.com.br/artista/cartola" target="_blank" rel="noopener noreferrer">Dicionário Cravo Albin da Música Popular Brasileira</a></li>
+                    </ul>
+                </article>
+
+                <article class="reference-category">
+                    <h3 class="reference-category-title">Discografia e Composições</h3>
+                    <ul class="reference-items">
+                        <li><a href="https://www.ecad.org.br/" target="_blank" rel="noopener noreferrer">ECAD - Registros de Composições</a></li>
+                        <li><a href="https://www.letras.com.br/cartola/" target="_blank" rel="noopener noreferrer">LETRAS.COM.BR - Cartola</a></li>
+                        <li><a href="https://www.last.fm/music/Cartola" target="_blank" rel="noopener noreferrer">Last.fm - Cartola</a></li>
+                    </ul>
+                </article>
+
+                <article class="reference-category">
+                    <h3 class="reference-category-title">Cultura e História</h3>
+                    <ul class="reference-items">
+                        <li><a href="https://en.wikipedia.org/wiki/Esta%C3%A7%C3%A3o_Primeira_de_Mangueira" target="_blank" rel="noopener noreferrer">Estação Primeira de Mangueira - Histórico</a></li>
+                        <li><a href="https://www.museudelisboa.pt/" target="_blank" rel="noopener noreferrer">Museu do Samba (Rio de Janeiro)</a></li>
+                        <li><a href="https://enciclopedia.itaucultural.org.br/" target="_blank" rel="noopener noreferrer">Enciclopédia Itaú Cultural</a></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== SEÇÃO 7: FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-credit">Site desenvolvido como homenagem a Cartola</p>
+            <p class="footer-updated">Última atualização: 12 de dezembro de 2026</p>
+            <a href="#header" class="footer-back-to-top">↑ Voltar ao topo</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
